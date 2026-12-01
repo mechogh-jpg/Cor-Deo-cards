@@ -1033,7 +1033,33 @@ html, body {
 .gm-missed .gm-m-name span { font-size: .8rem; color: var(--text-muted); }
 .gm-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
 .gm-new { color: var(--gold-bright); font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; }
-@media (prefers-reduced-motion: reduce) { .gm-bar span, .gm-btn { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .gm-bar span, .gm-btn, .gm-opt { transition: none; } }
+.gm-name-s { font-size: clamp(1.55rem, 5.6vw, 2.15rem) !important; line-height: 1.2 !important; }
+.gm-name-q { font-size: clamp(1.3rem, 4.8vw, 1.75rem) !important; line-height: 1.3 !important; font-style: italic; color: var(--gold-bright) !important; }
+.gm-modes { display: grid; gap: 12px; margin: 0 0 12px; }
+.gm-mode { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 100%; }
+.gm-mode small { font-size: .78rem; font-weight: 400; opacity: .85; letter-spacing: .03em; }
+.gm-switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 48px; padding: 8px 16px; border: 1px solid var(--line); border-radius: var(--radius-ui); background: var(--surface); color: var(--text); font: 500 .92rem var(--font-ui); cursor: pointer; text-align: left; }
+.gm-switch b { min-width: 42px; text-align: center; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line-strong); color: var(--text-muted); font-weight: 600; font-size: .82rem; }
+.gm-switch[aria-checked="true"] { border-color: var(--gold-bright); box-shadow: 0 0 0 2px rgba(216, 180, 90, .22); }
+.gm-switch[aria-checked="true"] b { background: var(--gold-bright); border-color: var(--gold-bright); color: #1b1408; }
+.gm-opts { display: grid; gap: 10px; text-align: left; }
+.gm-opt { display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 10px 14px; border-radius: 14px; cursor: pointer; border: 1.5px solid var(--line-strong); background: var(--surface-strong); color: var(--text); font: 600 1.02rem/1.3 var(--font-ui); text-align: left; transition: transform .15s, box-shadow .2s; }
+.gm-opt:hover { box-shadow: 0 0 0 3px rgba(216, 180, 90, .18); }
+.gm-opt:active { transform: scale(.99); }
+.gm-key { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--gold); color: var(--gold-bright); font: 600 .85rem var(--font-ui); }
+.gm-opt-t { min-width: 0; overflow-wrap: anywhere; }
+.gm-timer { display: flex; align-items: center; gap: 10px; margin: -16px 0 18px; font-size: .8rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.gm-tbar { flex: 1; height: 3px; border-radius: 3px; background: var(--surface-strong); overflow: hidden; }
+.gm-tbar span { display: block; height: 100%; width: 100%; background: var(--gm-warn-line); }
+.gm-timer > span { min-width: 3.2em; text-align: right; }
+.gm-rightword { margin: 0 0 8px !important; color: var(--text-muted); letter-spacing: .12em; text-transform: uppercase; font-size: .8rem; }
+.gm-rank { margin: 0 0 6px !important; font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; color: var(--text); }
+.gm-stat { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0 8px; }
+.gm-stat div { padding: 10px 6px; border: 1px solid var(--line); border-radius: var(--radius-ui); background: var(--surface); }
+.gm-stat b { display: block; font-family: var(--font-display); font-size: 1.35rem; font-weight: 600; color: var(--gold-bright); }
+.gm-stat span { font-size: .74rem; color: var(--text-muted); letter-spacing: .06em; text-transform: uppercase; }
+.gm-split { font-size: .82rem; color: var(--text-muted); }
 
 /* ============================================================================
    WILLE: DAS LEBENDIGE HERZ
@@ -4208,6 +4234,9 @@ window.COR_DEO_NOTES = {
    LINKS = Warnung (negatives Beispiel), RECHTS = Vorbild (positives Beispiel).
    Das Spiel nennt eine Figur und fragt: Vorbild oder Warnung?
    Danach zeigt es die echte Karte mit der Reflexionsfrage.
+   Zwei Runden: Schnell (20 Fragen) und Meister (30 Fragen), drei Stufen, optionaler Zeitmodus (aus).
+   Fragetypen siehe Generator ("GEN-START" bis "GEN-END"): Vorbild/Warnung, Gegenüber, Thema, Bibelstelle,
+   Person, Reflexionsfrage, Vorbild-Auswahl, Gegenüberstellung.
 
    Daten:  GAME_DATA unten (ein Eintrag je Karte).
      n  = Nummer des VORDERSEITEN-Bildes (COR DEO-Karten-0nn.jpg, immer ungerade)
@@ -4222,7 +4251,7 @@ window.COR_DEO_NOTES = {
   var GAME_DATA = [
     { n: 13, th: "Dass niemand verloren gehe", w: "Die Generation der Sintflut", wr: "1 Mo 6–9", v: "Ninive", vr: "Jona 3", q: "Welchen Teil von mir wartet Gott noch zu erlösen?" },
     { n: 15, th: "Du hast eine Bestimmung", w: "Pontius Pilatus", wr: "Mt 27,24", v: "Ester", vr: "Est 4,14–16", q: "Wo bin ich versucht, meine Hände zu waschen, anstatt das zu tun, was Gott fordert?" },
-    { n: 35, th: "Die Wahrheit erkennen", w: "Die Pharisäer", wr: "Johannes 5,39–40", v: "Die Beröer", vr: "Apostelgeschichte 17,11", q: "Prüfe ich alles an der heiligen Schrift, oder folge ich menschlichen Meinungen?" },
+    { n: 35, th: "Die Wahrheit erkennen", w: "Die Pharisäer", wr: "Joh 5,39–40", v: "Die Beröer", vr: "Apg 17,11", q: "Prüfe ich alles an der heiligen Schrift, oder folge ich menschlichen Meinungen?" },
     { n: 41, th: "Suche Gottes Willen in allem, was du tust", w: "Lots Frau", wr: "1 Mo 19,17–26", v: "Elisa", vr: "1 Kön 19,19–21", q: "Wenn Gott ruft, wirst du zurückblicken oder vorwärtsgehen?" },
     { n: 43, th: "Richte dein Leben nach dem Willen Gottes aus", w: "Isebel", wr: "1 Kön 16,29–33", v: "Ester", vr: "Est 4,13–16", q: "Folge ich Gottes Willen oder meinen eigenen Begierden?" },
     { n: 45, th: "Im Gebet Gottes Führung suchen", w: "König Zedekia", wr: "Jer 37–38", v: "Nehemia", vr: "Neh 1,4", q: "Suche ich Gottes Führung wie Nehemia, oder verwerfe ich sie wie Zedekia?" },
@@ -4253,9 +4282,9 @@ window.COR_DEO_NOTES = {
     { n: 101, th: "Schritt für Schritt", w: "Abram und Sarai", wr: "1 Mo 16,1–4", v: "Gideon", vr: "Ri 6,36–40", q: "Warte ich auf Gottes nächsten Schritt oder laufe ich voraus?" },
     { n: 103, th: "Werdet verwandelt", w: "König Saul", wr: "1 Sam 15,9–24", v: "Paulus", vr: "Apg 9,17–19", q: "Lebe ich, um Menschen zu gefallen, oder um Gottes Ruf für mein Leben zu erfüllen?" },
     { n: 105, th: "Laufe mit Ausdauer", w: "Demas", wr: "2 Tim 4,10", v: "Paulus", vr: "2 Tim 4,6–8", q: "Bleibe ich im Lauf wie Paulus oder verlasse ich ihn wie Demas?" },
-    { n: 107, th: "Gebet", w: "Die schlafenden Jünger", wr: "Lukas 22,45–46", v: "Jesus betet", vr: "Lukas 22,41–44", q: "Bete ich – oder verschlafe ich die entscheidenden Momente meines Lebens?" },
+    { n: 107, th: "Gebet", w: "Die schlafenden Jünger", wr: "Lk 22,45–46", v: "Jesus betet", vr: "Lk 22,41–44", q: "Bete ich – oder verschlafe ich die entscheidenden Momente meines Lebens?" },
     { n: 109, th: "Freude, Gebet und Dank – allezeit!", w: "Die Israeliten in der Wüste", wr: "2 Mo 16,2–3; 4 Mo 11,1", v: "Paulus und Silas", vr: "Apg 16,25–34", q: "Zeigen meine Entscheidungen in schweren Zeiten mein Vertrauen auf Gottes Plan?" },
-    { n: 111, th: "Dankt in allen Dingen", w: "Die Israeliten in der Wüste", wr: "2. Mose 16,3", v: "Habakuk", vr: "Habakuk 3,17–18", q: "Kann ich heute sagen: „Aber ich will mich freuen“?" },
+    { n: 111, th: "Dankt in allen Dingen", w: "Die Israeliten in der Wüste", wr: "2 Mo 16,3", v: "Habakuk", vr: "Hab 3,17–18", q: "Kann ich heute sagen: „Aber ich will mich freuen“?" },
     { n: 117, th: "Bereitet zur ewigen Gemeinschaft", w: "Der reiche Jüngling", wr: "Mt 19,16–22", v: "Henoch", vr: "1 Mo 5,24; Hebr 11,5", q: "Was hält mich zurück, Jesus ganz zu folgen und die ewige Gemeinschaft zu ergreifen?" }
   ];
 
@@ -4271,16 +4300,28 @@ window.COR_DEO_NOTES = {
     window.COR_DEO_PAIRS = map;
   })();
 
-  var ROUND = 10;
-  var BEST_KEY = "cordeo:game:best";
 
   var TXT = {
     de: {
       title: "Vorbild oder Warnung?",
-      lead: "Auf vielen Karten stehen zwei Personen nebeneinander. Links siehst du die Warnung, rechts das Vorbild. Erkennst du, wer wohin gehört?",
+      lead: "Auf vielen Karten stehen zwei Personen nebeneinander. Links siehst du die Warnung, rechts das Vorbild. Wie gut kennst du Personen, Bibelstellen und Themen? Die Fragen werden Stufe für Stufe schwerer.",
       left: "Links", right: "Rechts", warn: "Warnung", vor: "Vorbild",
       warnSub: "daraus lernen wir, was wir meiden", vorSub: "daran orientieren wir uns",
-      start: "Spiel starten", info: "{r} Fragen · {n} Karten", best: "Dein Bestes: {b} von {r}",
+      modeQuick: "Schnelle Runde", modeFull: "Meisterrunde", modeQn: "{n} Fragen", modeMax: "bis zu {x} Punkte", best: "Bestwert: {b} von {x} Punkten",
+      info: "{n} Karten · 3 Stufen · jede Karte höchstens einmal pro Runde",
+      timerLbl: "Zeitmodus: {s} Sekunden pro Frage", on: "an", off: "aus", secs: "{s} s",
+      lvl: ["leicht", "mittel", "schwer"], lvlWord: "Stufe {n} · {l}", onCard: "Karte „{th}“",
+      stLeft: "steht links (Warnung)", stRight: "steht rechts (Vorbild)",
+      qPers: "Welche Person oder Gruppe gehört zu dieser Bibelstelle?", qRef: "Welche Bibelstelle gehört zu dieser Person?",
+      qGeg: "Wer steht auf der Karte auf der anderen Seite?", qThema: "Welches Thema steht auf dieser Karte?",
+      qRefl: "Zu welchem Thema gehört diese Reflexionsfrage?",
+      qRolleV: "Wer von diesen vieren wird auf den Karten als Vorbild gezeigt?", qRolleW: "Wer von diesen vieren wird auf den Karten als Warnung gezeigt?", qRolleSub: "Wähle eine Antwort.",
+      themeOf: "Thema der Karte", qPaar: "Welche Gegenüberstellung steht auf dieser Karte? (links Warnung, rechts Vorbild)",
+      timeUp: "Zeit abgelaufen", correctIs: "Richtig ist: {a}.", youPicked: "Deine Antwort: {a}.",
+      isRoleV: "{a} wird auf den Karten als Vorbild gezeigt.", isRoleW: "{a} wird auf den Karten als Warnung gezeigt.",
+      rightWord: "richtig", rank: "Rang", pointsWord: "Punkte", streakWord: "längste Serie",
+      ranks: ["Anfänger", "Lehrling", "Schüler", "Kenner", "Meister"],
+      rankMsg: ["Ein Anfang. Lies die Karten in Ruhe und versuche es noch einmal.", "Ein guter Start. Die Karten helfen dir beim Üben.", "Solide. Schau dir die verpassten Karten noch einmal an.", "Sehr gut. Du kennst die Karten gut – bei den schweren Fragen geht noch mehr.", "Meisterhaft. Du kennst Personen, Stellen und Themen wirklich genau."],
       qOf: "Frage {i} von {r}", points: "Punkte {s}",
       cardWord: "Karte", ask: "Wird diese Person auf der Karte als Vorbild oder als Warnung gezeigt?",
       right_: "Richtig", wrong_: "Nicht ganz",
@@ -4294,16 +4335,29 @@ window.COR_DEO_NOTES = {
       back: "Zurück zum Ergebnis",
       next: "Weiter", finish: "Ergebnis ansehen",
       result: "Dein Ergebnis", of: "von", newBest: "Neuer Bestwert",
-      m10: "Ausgezeichnet. Du kennst die Karten gut.", m8: "Sehr gut.", m5: "Gut gemacht. Schau dir die Karten noch einmal an.", m0: "Ein Anfang. Die Karten helfen dir beim Üben.",
-      missed: "Hier lohnt sich ein zweiter Blick", viewCard: "Karte ansehen", again: "Noch einmal spielen", home: "Zur Startseite",
+            missed: "Hier lohnt sich ein zweiter Blick", viewCard: "Karte ansehen", again: "Noch einmal spielen", home: "Zur Startseite",
       aria_warn: "Warnung", aria_vor: "Vorbild"
     },
     en: {
       title: "Role model or warning?",
-      lead: "Many cards show two people side by side. The left one is the warning, the right one the role model. Can you tell who belongs where?",
+      lead: "Many cards show two people side by side. The left one is the warning, the right one the role model. How well do you know the people, Bible passages and themes? The questions get harder level by level.",
       left: "Left", right: "Right", warn: "Warning", vor: "Role model",
       warnSub: "we learn what to avoid", vorSub: "we follow this example",
-      start: "Start game", info: "{r} questions · {n} cards", best: "Your best: {b} of {r}",
+      modeQuick: "Quick round", modeFull: "Master round", modeQn: "{n} questions", modeMax: "up to {x} points", best: "Best: {b} of {x} points",
+      info: "{n} cards · 3 levels · each card at most once per round",
+      timerLbl: "Timer mode: {s} seconds per question", on: "on", off: "off", secs: "{s} s",
+      lvl: ["easy", "medium", "hard"], lvlWord: "Level {n} · {l}", onCard: "Card “{th}”",
+      stLeft: "stands on the left (warning)", stRight: "stands on the right (role model)",
+      qPers: "Which person or group belongs to this Bible passage?", qRef: "Which Bible passage belongs to this person?",
+      qGeg: "Who stands on the other side of the card?", qThema: "Which theme is on this card?",
+      qRefl: "Which theme does this reflection question belong to?",
+      qRolleV: "Which of these four is shown as a role model on the cards?", qRolleW: "Which of these four is shown as a warning on the cards?", qRolleSub: "Choose one answer.",
+      themeOf: "Theme of the card", qPaar: "Which pairing is on this card? (warning on the left, role model on the right)",
+      timeUp: "Time is up", correctIs: "Correct: {a}.", youPicked: "Your answer: {a}.",
+      isRoleV: "{a} is shown as a role model on the cards.", isRoleW: "{a} is shown as a warning on the cards.",
+      rightWord: "correct", rank: "Rank", pointsWord: "points", streakWord: "longest streak",
+      ranks: ["Beginner", "Apprentice", "Student", "Connoisseur", "Master"],
+      rankMsg: ["A start. Read the cards calmly and try again.", "A good start. The cards help you practise.", "Solid. Take another look at the cards you missed.", "Very good. You know the cards well – the hard questions still leave room.", "Masterful. You know the people, passages and themes really well."],
       qOf: "Question {i} of {r}", points: "Score {s}",
       cardWord: "Card", ask: "Is this person shown as a role model or as a warning on the card?",
       right_: "Correct", wrong_: "Not quite",
@@ -4317,20 +4371,26 @@ window.COR_DEO_NOTES = {
       back: "Back to result",
       next: "Next", finish: "See result",
       result: "Your result", of: "of", newBest: "New best",
-      m10: "Excellent. You know the cards well.", m8: "Very good.", m5: "Well done. Take another look at the cards.", m0: "A start. The cards will help you practise.",
-      missed: "Worth a second look", viewCard: "View card", again: "Play again", home: "Back to start",
+            missed: "Worth a second look", viewCard: "View card", again: "Play again", home: "Back to start",
       aria_warn: "Warning", aria_vor: "Role model"
     }
   };
 
   var A, STR, cards, T, $ = function (id) { return document.getElementById(id); };
-  var pool = [], root, G = null;
+  var pool = [], P = [], nameCount = {}, famRole = {}, qThemes = {}, root, G = null;
+  var timed = false, lastMode = "quick", timerId = 0;
+  var TIME = 20;                                   /* Sekunden pro Frage im Zeitmodus */
+  var MODES = { quick: { n: 20 }, full: { n: 30 } };
+  var W = { 1: 1, 2: 2, 3: 3 };                    /* Punkte je Stufe */
+  var TIMED_KEY = "cordeo:game:timed";
 
   function f(s, o) { return String(s).replace(/\{(\w+)\}/g, function (m, k) { return o && o[k] != null ? o[k] : m; }); }
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-  function best() { var v = parseInt(A.store.get(BEST_KEY), 10); return isFinite(v) ? v : 0; }
+  function bestKey(m) { return "cordeo:game:best" + MODES[m].n; }
+  function best(m) { var v = parseInt(A.store.get(bestKey(m)), 10); return isFinite(v) ? v : 0; }
   function live(msg) { var n = $("gameLive"); if (n) n.textContent = msg; }
-  function clear() { while (root.firstChild) root.removeChild(root.firstChild); }
+  function stopTimer() { if (timerId) { clearInterval(timerId); timerId = 0; } }
+  function clear() { stopTimer(); while (root.firstChild) root.removeChild(root.firstChild); }
   function mk(tag, cls, text, attrs) { var n = A.el(tag, cls, attrs); if (text != null) n.textContent = text; return n; }
 
   /* Karten, deren Vorderseiten-Bild wirklich existiert (Schutz gegen falsche Nummern) */
@@ -4345,6 +4405,188 @@ window.COR_DEO_NOTES = {
     });
   }
 
+  /* ==========================================================================
+     FRAGEN-GENERATOR (reine Logik, ohne DOM)
+     Jede Frage hat genau EINE richtige Antwort. Dafür gilt:
+       - Falsche Antworten kommen nie aus derselben "Familie" (z. B. alle Saul-Karten, alle Jesus-Karten),
+       - bei Bibelstellen nie aus demselben Bibelbuch wie die richtige Stelle,
+       - Antworten sind untereinander verschieden.
+     ========================================================================== */
+  /*GEN-START*/
+  var FAM_RX = [["Jesus", /\bJesus\b/], ["Saul", /\bSaul\b/], ["Jona", /\bJona\b/], ["Paulus", /\bPaulus\b/],
+    ["Israel", /\bIsrael(iten)?\b/], ["Zedekia", /\bZedekia\b/], ["Josef", /\bJosef\b/], ["Ester", /\bEster\b/],
+    ["David", /\bDavid\b/], ["Petrus", /\bPetrus\b/], ["Mose", /\bMose\b/]];
+  function fam(name) { for (var i = 0; i < FAM_RX.length; i++) if (FAM_RX[i][1].test(name)) return FAM_RX[i][0]; return name; }
+
+  /* Bibelstelle -> belegte Bücher und Kapitel ("2 Mo 5,2; 7–12" -> 2 Mo: Kap. 5, 7–12) */
+  function parseRef(ref) {
+    var out = { books: {}, keys: {} }, book = null;
+    ref.split(";").forEach(function (seg) {
+      seg = seg.replace(/^\s+|\s+$/g, "");
+      var m = /^((?:\d\.?\s)?[A-Za-zÄÖÜäöüß]+)\s+(.+)$/.exec(seg), rest = seg, r, c;
+      if (m) { book = m[1].replace(".", ""); rest = m[2]; }
+      if (!book) return;
+      r = /^(\d+)[–-](\d+)$/.exec(rest);
+      if (r) { for (c = +r[1]; c <= +r[2]; c++) out.keys[book + " " + c] = 1; }
+      else { c = /^(\d+)/.exec(rest); if (c) out.keys[book + " " + c[1]] = 1; }
+      out.books[book] = 1;
+    });
+    return out;
+  }
+  function shareBook(a, b) { for (var k in a.books) if (b.books[k]) return true; return false; }
+  /* Kommt irgendeine Karte dieser Person/Familie im selben Bibelbuch vor? (dann wäre sie als falsche Antwort missverständlich) */
+  function famShares(f, pr) { for (var i = 0; i < P.length; i++) if (P[i].fam === f && shareBook(P[i].pr, pr)) return true; return false; }
+  function firstBook(p) { return Object.keys(p.pr.books)[0]; }
+
+  function buildIndex() {
+    P = []; nameCount = {}; famRole = {}; qThemes = {};
+    pool.forEach(function (d) {
+      d.p = {
+        warn: { name: d.w, ref: d.wr, side: "warn", d: d, fam: fam(d.w), pr: parseRef(d.wr) },
+        vor: { name: d.v, ref: d.vr, side: "vor", d: d, fam: fam(d.v), pr: parseRef(d.vr) }
+      };
+      P.push(d.p.warn, d.p.vor);
+      var t = qThemes[d.q] || (qThemes[d.q] = {}); t[d.th] = 1;
+    });
+    P.forEach(function (x) {
+      nameCount[x.name] = (nameCount[x.name] || 0) + 1;
+      famRole[x.fam] = (famRole[x.fam] && famRole[x.fam] !== x.side) ? "both" : x.side;
+    });
+  }
+
+  function pick(cands, k, keyFn) {
+    var out = [], seen = {}, a = shuffle(cands);
+    for (var i = 0; i < a.length && out.length < k; i++) { var key = keyFn(a[i]); if (seen[key]) continue; seen[key] = 1; out.push(a[i]); }
+    return out.length === k ? out : null;
+  }
+  function finish(q, correct, wrong) {
+    var o = shuffle([correct].concat(wrong)), seen = {};
+    for (var i = 0; i < o.length; i++) { if (seen[o[i]]) return null; seen[o[i]] = 1; }
+    q.opts = o; q.ans = o.indexOf(correct); q.correct = correct;
+    return q;
+  }
+  function sideOf(hint) { return hint || (Math.random() < .5 ? "warn" : "vor"); }
+  function otherSide(s) { return s === "warn" ? "vor" : "warn"; }
+  function nm(x) { return x.name; }
+  function label(d) { return d.w + " ↔ " + d.v; }
+
+  /* Wörter, die eine Reflexionsfrage verraten würden (Namen oder Thema stehen schon im Fragetext) */
+  var STOP = { "könig": 1, "gott": 1, "gottes": 1, "dein": 1, "deine": 1, "deinen": 1, "allen": 1, "allem": 1, "sich": 1, "werdet": 1, "willen": 1, "wille": 1, "alles": 1, "dingen": 1, "leben": 1 };
+  function toks(s) { return s.toLowerCase().replace(/[^a-zäöüß]+/g, " ").split(" ").filter(function (t) { return t.length >= 4 && !STOP[t]; }); }
+  function leaks(d) {
+    var ql = d.q.toLowerCase();
+    return toks(d.th + " " + d.w + " " + d.v).some(function (t) { return ql.indexOf(t.slice(0, 5)) > -1; });
+  }
+
+  function qVW(d, hint) { var s = sideOf(hint); return { type: "vw", level: 1, d: d, side: s, p: d.p[s], opts: null }; }
+
+  function qGEG(d, level, showTheme, hint) {
+    var s = sideOf(hint), o = otherSide(s), g = d.p[s], a = d.p[o];
+    if (!showTheme && nameCount[g.name] !== 1) return null;
+    var wrong = pick(P.filter(function (x) { return x.side === o && x.d !== d && x.fam !== a.fam; }), 3, function (x) { return x.fam; });
+    if (!wrong) return null;
+    return finish({ type: "geg", level: level, d: d, side: s, p: g, showTheme: showTheme }, a.name, wrong.map(nm));
+  }
+
+  function qREF(d, level, showTheme) {
+    var s = sideOf(), p = d.p[s];
+    if (nameCount[p.name] !== 1) showTheme = true;      /* gleicher Name auf mehreren Karten: Thema nennen */
+    var wrong = pick(P.filter(function (x) { return x.fam !== p.fam && !shareBook(x.pr, p.pr) && x.ref !== p.ref; }), 3, firstBook);
+    if (!wrong) return null;
+    return finish({ type: "ref", level: level, d: d, side: s, p: p, showTheme: showTheme }, p.ref, wrong.map(function (x) { return x.ref; }));
+  }
+
+  function qPERS(d, level) {
+    var s = sideOf(), p = d.p[s];
+    var wrong = pick(P.filter(function (x) { return x.fam !== p.fam && !famShares(x.fam, p.pr); }), 3, function (x) { return x.fam; });
+    if (!wrong) return null;
+    return finish({ type: "pers", level: level, d: d, side: s, p: p }, p.name, wrong.map(nm));
+  }
+
+  function themeWrong(d) { return pick(pool.filter(function (x) { return x.th !== d.th; }), 3, function (x) { return x.th; }); }
+
+  function qTHEMA(d) {
+    var w = themeWrong(d); if (!w) return null;
+    return finish({ type: "thema", level: 1, d: d }, d.th, w.map(function (x) { return x.th; }));
+  }
+  function qREFL(d) {
+    if (leaks(d) || Object.keys(qThemes[d.q]).length !== 1) return null;
+    var w = themeWrong(d); if (!w) return null;
+    return finish({ type: "refl", level: 2, d: d }, d.th, w.map(function (x) { return x.th; }));
+  }
+  function qPAAR(d) {
+    var w = pick(pool.filter(function (x) { return x.th !== d.th; }), 3, label); if (!w) return null;
+    return finish({ type: "paar", level: 3, d: d }, label(d), w.map(label));
+  }
+  function qROLLE(d, hint) {
+    var s = sideOf(hint), p = d.p[s];
+    if (famRole[p.fam] !== s) return null;
+    var wrong = pick(P.filter(function (x) { return x.side !== s && famRole[x.fam] === x.side && x.fam !== p.fam; }), 3, function (x) { return x.fam; });
+    if (!wrong) return null;
+    return finish({ type: "rolle", level: 3, d: d, side: s, p: p }, p.name, wrong.map(nm));
+  }
+
+  function make(t, d, hint) {
+    switch (t) {
+      case "vw": return qVW(d, hint);
+      case "geg1": return qGEG(d, 1, true);
+      case "thema": return qTHEMA(d);
+      case "pers": return qPERS(d, 2);
+      case "ref2": return qREF(d, 2, true);
+      case "refl": return qREFL(d);
+      case "rolle": return qROLLE(d, hint);
+      case "paar": return qPAAR(d);
+      case "ref3": return qREF(d, 3, false);
+      case "geg3": return qGEG(d, 3, false);
+    }
+    return null;
+  }
+
+  var TYPES = {
+    1: [["vw", 3], ["geg1", 2], ["thema", 2]],
+    2: [["pers", 2], ["ref2", 2], ["refl", 2]],
+    3: [["rolle", 2], ["paar", 2], ["ref3", 2], ["geg3", 1]]
+  };
+  var FALLBACK = { 1: ["vw"], 2: ["pers", "ref2"], 3: ["rolle"] };
+
+  function planFor(n) {
+    if (n === 20) return [6, 8, 6];
+    if (n === 30) return [8, 12, 10];
+    var a = Math.round(n * .3), c = Math.round(n * .3);
+    return [a, n - a - c, c];
+  }
+
+  function buildSet(n) {
+    n = Math.min(n, pool.length);
+    var plan = planFor(n), order = shuffle(pool), used = {}, out = [], lastT = [], vwBal = 0, rlBal = 0;
+    for (var L = 1; L <= 3; L++) {
+      for (var k = 0; k < plan[L - 1]; k++) {
+        var bag = [];
+        TYPES[L].forEach(function (tw) { for (var i = 0; i < tw[1]; i++) bag.push(tw[0]); });
+        var prio = [];
+        shuffle(bag).forEach(function (t) { if (prio.indexOf(t) < 0) prio.push(t); });
+        if (lastT.length >= 2 && lastT[0] === lastT[1] && prio[0] === lastT[0] && prio.length > 1) prio.push(prio.shift());
+        prio = prio.concat(FALLBACK[L]);
+        var q = null;
+        for (var pi = 0; pi < prio.length && !q; pi++) {
+          for (var ei = 0; ei < order.length && !q; ei++) {
+            var e = order[ei]; if (used[e.n]) continue;
+            var hint = prio[pi] === "vw" ? (vwBal < 0 ? "warn" : vwBal > 0 ? "vor" : null) : prio[pi] === "rolle" ? (rlBal < 0 ? "warn" : rlBal > 0 ? "vor" : null) : null;
+            q = make(prio[pi], e, hint);
+            if (q) used[e.n] = 1;
+          }
+        }
+        if (!q) continue;
+        if (q.type === "vw") vwBal += q.side === "warn" ? 1 : -1;
+        if (q.type === "rolle") rlBal += q.side === "warn" ? 1 : -1;
+        lastT.unshift(q.type); lastT.length = Math.min(lastT.length, 2);
+        out.push(q);
+      }
+    }
+    return out;
+  }
+  /*GEN-END*/
+
   /* ---------- Startseite ---------- */
   function renderIntro() {
     G = null; clear();
@@ -4358,73 +4600,152 @@ window.COR_DEO_NOTES = {
     var r = mk("div", "gm-side is-vor"); r.appendChild(mk("b", "", T.right + " = " + T.vor)); r.appendChild(mk("span", "", T.vorSub));
     lg.appendChild(l); lg.appendChild(r); root.appendChild(lg);
 
-    var btn = mk("button", "btn btn-primary btn-xl", T.start, { type: "button" });
-    btn.addEventListener("click", startGame);
-    root.appendChild(btn);
-    root.appendChild(mk("p", "gm-best", f(T.info, { r: Math.min(ROUND, pool.length), n: pool.length }) + (best() ? "  ·  " + f(T.best, { b: best(), r: ROUND }) : "")));
+    var modes = mk("div", "gm-modes");
+    ["quick", "full"].forEach(function (m) {
+      var n = Math.min(MODES[m].n, pool.length), maxP = 0;
+      planFor(n).forEach(function (c, i) { maxP += c * W[i + 1]; });
+      var b = mk("button", "btn btn-xl gm-mode " + (m === "full" ? "btn-primary" : "btn-ghost"), null, { type: "button" });
+      b.appendChild(mk("span", "", (m === "full" ? T.modeFull : T.modeQuick) + " · " + f(T.modeQn, { n: n })));
+      b.appendChild(mk("small", "", best(m) ? f(T.best, { b: best(m), x: maxP }) : f(T.modeMax, { x: maxP })));
+      b.addEventListener("click", function () { startGame(m); scrollTop(); });
+      modes.appendChild(b);
+    });
+    root.appendChild(modes);
+
+    var sw = mk("button", "gm-switch", null, { type: "button", role: "switch", "aria-checked": timed ? "true" : "false" });
+    var swT = mk("span", "", f(T.timerLbl, { s: TIME }));
+    var swS = mk("b", "", timed ? T.on : T.off);
+    sw.appendChild(swT); sw.appendChild(swS);
+    sw.addEventListener("click", function () {
+      timed = !timed; sw.setAttribute("aria-checked", timed ? "true" : "false"); swS.textContent = timed ? T.on : T.off;
+      try { A.store.set(TIMED_KEY, timed ? "1" : "0"); } catch (e) {}
+    });
+    root.appendChild(sw);
+    root.appendChild(mk("p", "gm-best", f(T.info, { n: pool.length })));
   }
 
   /* ---------- Spiel ---------- */
-  function startGame() {
-    var n = Math.min(ROUND, pool.length);
-    var picks = shuffle(pool).slice(0, n);
-    var sides = [];
-    for (var i = 0; i < n; i++) sides.push(i % 2 === 0 ? "warn" : "vor");
-    sides = shuffle(sides);
-    G = { i: 0, score: 0, n: n, qs: picks.map(function (d, k) { return { d: d, side: sides[k] }; }), missed: [], locked: false };
+  function startGame(mode) {
+    mode = MODES[mode] ? mode : (MODES[lastMode] ? lastMode : "quick"); lastMode = mode;
+    var set = buildSet(MODES[mode].n), max = 0, by = { 1: [0, 0], 2: [0, 0], 3: [0, 0] };
+    set.forEach(function (q) { max += W[q.level]; by[q.level][1]++; });
+    G = { mode: mode, i: 0, score: 0, pts: 0, max: max, n: set.length, qs: set, missed: [], locked: false, streak: 0, bestStreak: 0, by: by, timed: timed };
     renderQuestion();
+  }
+
+  /* Texte und Kopfbereich je Fragetyp */
+  function qView(q) {
+    var d = q.d, p = q.p, th = f(T.onCard, { th: d.th }), v = { head: "", headCls: "gm-name", sub: "", ask: "", pair: false };
+    switch (q.type) {
+      case "vw": v.head = p.name; v.sub = p.ref; v.ask = T.ask; break;
+      case "pers": v.head = p.ref; v.headCls = "gm-name gm-name-s"; v.ask = T.qPers; break;
+      case "ref": v.head = p.name; v.sub = q.showTheme ? th : ""; v.ask = T.qRef; break;
+      case "geg": v.head = p.name; v.sub = (q.side === "warn" ? T.stLeft : T.stRight) + (q.showTheme ? " · " + th : ""); v.ask = T.qGeg; break;
+      case "thema": v.pair = true; v.ask = T.qThema; break;
+      case "refl": v.head = "„" + d.q + "“"; v.headCls = "gm-name gm-name-q"; v.ask = T.qRefl; break;
+      case "rolle": v.ask = q.side === "vor" ? T.qRolleV : T.qRolleW; v.headCls = "gm-name gm-name-s"; v.head = v.ask; v.ask = T.qRolleSub; break;
+      case "paar": v.head = d.th; v.headCls = "gm-name gm-name-s"; v.sub = T.themeOf; v.ask = T.qPaar; break;
+    }
+    return v;
   }
 
   function renderQuestion() {
     clear(); G.locked = false;
-    var q = G.qs[G.i], d = q.d;
-    var name = q.side === "warn" ? d.w : d.v, ref = q.side === "warn" ? d.wr : d.vr;
+    var q = G.qs[G.i], d = q.d, v = qView(q);
 
     var top = mk("div", "gm-top");
     top.appendChild(mk("span", "", f(T.qOf, { i: G.i + 1, r: G.n })));
-    var sc = mk("b", "", f(T.points, { s: G.score })); top.appendChild(sc);
+    top.appendChild(mk("b", "", f(T.points, { s: G.pts })));
     root.appendChild(top);
     var bar = mk("div", "gm-bar", null, { "aria-hidden": "true" }); var fill = mk("span"); fill.style.width = (G.i / G.n * 100) + "%"; bar.appendChild(fill);
     root.appendChild(bar);
     setTimeout(function () { fill.style.width = ((G.i + 1) / G.n * 100) + "%"; }, 30);
 
-    root.appendChild(mk("p", "gm-theme", T.cardWord + " · " + d.th));
-    root.appendChild(mk("h2", "gm-name", name, { tabindex: "-1", id: "gmHead" }));
-    root.appendChild(mk("p", "gm-ref", ref));
-    root.appendChild(mk("p", "gm-ask", T.ask));
+    var tmFill = null, tmNum = null;
+    if (G.timed) {
+      var tm = mk("div", "gm-timer", null, { "aria-hidden": "true" });
+      tmNum = mk("span", "", f(T.secs, { s: TIME })); tmFill = mk("span");
+      var tb = mk("div", "gm-tbar"); tb.appendChild(tmFill); tm.appendChild(tb); tm.appendChild(tmNum);
+      root.appendChild(tm);
+    }
 
-    var ch = mk("div", "gm-choices", null, { role: "group", "aria-label": T.ask });
-    var bw = mk("button", "gm-btn is-warn", T.warn, { type: "button" }); bw.appendChild(mk("small", "", "← " + T.left));
-    var bv = mk("button", "gm-btn is-vor", T.vor, { type: "button" }); bv.appendChild(mk("small", "", T.right + " →"));
-    bw.addEventListener("click", function () { answer("warn"); });
-    bv.addEventListener("click", function () { answer("vor"); });
-    ch.appendChild(bw); ch.appendChild(bv); root.appendChild(ch);
-    live(f(T.qOf, { i: G.i + 1, r: G.n }) + ". " + name);
+    root.appendChild(mk("p", "gm-theme", f(T.lvlWord, { n: q.level, l: T.lvl[q.level - 1] }) + (q.type === "vw" ? " · " + T.cardWord + " · " + d.th : "")));
+    if (v.pair) {
+      var pr = mk("div", "gm-pair");
+      var l = mk("div", "gm-side is-warn"); l.appendChild(mk("b", "", T.warn)); l.appendChild(mk("strong", "", d.w));
+      var r = mk("div", "gm-side is-vor"); r.appendChild(mk("b", "", T.vor)); r.appendChild(mk("strong", "", d.v));
+      pr.appendChild(l); pr.appendChild(r); root.appendChild(pr);
+    } else {
+      root.appendChild(mk("h2", v.headCls, v.head, { tabindex: "-1", id: "gmHead" }));
+      if (v.sub) root.appendChild(mk("p", "gm-ref", v.sub));
+    }
+    root.appendChild(mk("p", "gm-ask", v.ask, v.pair ? { tabindex: "-1", id: "gmHead" } : undefined));
+
+    if (q.type === "vw") {
+      var ch = mk("div", "gm-choices", null, { role: "group", "aria-label": T.ask });
+      var bw = mk("button", "gm-btn is-warn", T.warn, { type: "button" }); bw.appendChild(mk("small", "", "← " + T.left));
+      var bv = mk("button", "gm-btn is-vor", T.vor, { type: "button" }); bv.appendChild(mk("small", "", T.right + " →"));
+      bw.addEventListener("click", function () { answer("warn"); });
+      bv.addEventListener("click", function () { answer("vor"); });
+      ch.appendChild(bw); ch.appendChild(bv); root.appendChild(ch);
+    } else {
+      var os = mk("div", "gm-opts", null, { role: "group", "aria-label": v.ask });
+      q.opts.forEach(function (txt, i) {
+        var b = mk("button", "gm-opt", null, { type: "button" });
+        b.appendChild(mk("span", "gm-key", String(i + 1), { "aria-hidden": "true" }));
+        b.appendChild(mk("span", "gm-opt-t", txt));
+        b.addEventListener("click", function () { answer(i); });
+        os.appendChild(b);
+      });
+      root.appendChild(os);
+    }
+    live(f(T.qOf, { i: G.i + 1, r: G.n }) + ". " + (v.head || v.ask) + (G.timed ? " " + f(T.timerLbl, { s: TIME }) : ""));
+
+    if (G.timed) {
+      var left = TIME * 1000, last = Date.now();
+      timerId = setInterval(function () {
+        var now = Date.now(), dt = now - last; last = now;
+        if (!G || G.locked || document.hidden || $("view-game").hidden) return;      /* Pause, wenn der Tab nicht sichtbar ist */
+        left -= dt;
+        tmFill.style.width = Math.max(0, left / (TIME * 1000) * 100) + "%";
+        tmNum.textContent = f(T.secs, { s: Math.max(0, Math.ceil(left / 1000)) });
+        if (left <= 0) { stopTimer(); answer(-1); }
+      }, 200);
+      tmFill.style.width = "100%";
+    }
     focusHead();
   }
 
   function focusHead() { var h = $("gmHead"); if (h && h.focus) { try { h.focus({ preventScroll: true }); } catch (e) { h.focus(); } } }
 
-  function answer(side) {
+  /* pick: "warn" | "vor" (Typ vw), Index (andere Typen) oder -1 (Zeit abgelaufen) */
+  function answer(pick) {
     if (!G || G.locked) return;
-    G.locked = true;
-    var q = G.qs[G.i], d = q.d, ok = side === q.side;
-    if (ok) G.score++; else G.missed.push(d);
-    renderFeedback(q, ok, side);
+    G.locked = true; stopTimer();
+    var q = G.qs[G.i], d = q.d, ok, shown = null;
+    if (q.type === "vw") { ok = pick === q.side; shown = pick === -1 ? null : (pick === "warn" ? T.warn : T.vor); }
+    else { ok = pick === q.ans; shown = pick === -1 ? null : q.opts[pick]; }
+    G.by[q.level][0] += ok ? 1 : 0;
+    if (ok) { G.score++; G.pts += W[q.level]; G.streak++; if (G.streak > G.bestStreak) G.bestStreak = G.streak; }
+    else { G.missed.push(d); G.streak = 0; }
+    renderFeedback(q, ok, pick === -1, shown);
   }
 
-  function renderFeedback(q, ok, picked) {
+  function renderFeedback(q, ok, timeout, shown) {
     clear();
-    var d = q.d, name = q.side === "warn" ? d.w : d.v, last = G.i === G.n - 1;
+    var d = q.d, last = G.i === G.n - 1;
 
     var top = mk("div", "gm-top");
     top.appendChild(mk("span", "", f(T.qOf, { i: G.i + 1, r: G.n })));
-    top.appendChild(mk("b", "", f(T.points, { s: G.score })));
+    top.appendChild(mk("b", "", f(T.points, { s: G.pts })));
     root.appendChild(top);
     var bar = mk("div", "gm-bar", null, { "aria-hidden": "true" }); var fill = mk("span"); fill.style.width = ((G.i + 1) / G.n * 100) + "%"; bar.appendChild(fill); root.appendChild(bar);
 
-    root.appendChild(mk("h2", "gm-verdict " + (ok ? "is-right" : "is-wrong"), ok ? T.right_ : T.wrong_, { tabindex: "-1", id: "gmHead" }));
-    var expl = f(q.side === "warn" ? T.isWarn : T.isVor, { name: name });
+    root.appendChild(mk("h2", "gm-verdict " + (ok ? "is-right" : "is-wrong"), timeout ? T.timeUp : (ok ? T.right_ : T.wrong_), { tabindex: "-1", id: "gmHead" }));
+    var expl;
+    if (q.type === "vw") expl = f(q.side === "warn" ? T.isWarn : T.isVor, { name: q.p.name });
+    else expl = f(q.type === "rolle" ? (q.side === "vor" ? T.isRoleV : T.isRoleW) : T.correctIs, { a: q.correct });
+    if (!ok && !timeout && shown && q.type !== "vw") expl += " " + f(T.youPicked, { a: shown });
     root.appendChild(mk("p", "gm-explain", expl));
 
     var row = mk("div", "gm-cards" + (d.idxs.length > 1 ? " is-multi" : ""));
@@ -4445,7 +4766,7 @@ window.COR_DEO_NOTES = {
     var nb = mk("button", "btn btn-primary btn-xl", last ? T.finish : T.next, { type: "button" });
     nb.addEventListener("click", function () { if (last) renderResult(); else { G.i++; renderQuestion(); scrollTop(); } });
     root.appendChild(nb);
-    live((ok ? T.right_ : T.wrong_) + ". " + expl);
+    live((timeout ? T.timeUp : ok ? T.right_ : T.wrong_) + ". " + expl);
     focusHead(); scrollTop();
   }
 
@@ -4454,16 +4775,27 @@ window.COR_DEO_NOTES = {
     if (app && tb && app.scrollTop > tb.offsetTop) app.scrollTo({ top: tb.offsetTop, behavior: "auto" });
   }
 
+  function rankOf(ratio) { return ratio >= .9 ? 4 : ratio >= .7 ? 3 : ratio >= .5 ? 2 : ratio >= .3 ? 1 : 0; }
+
   function renderResult(again) {
     clear();
-    var s = G.score, n = G.n, isBest = again === true ? G.newBest : s > best();
-    if (again !== true && isBest) { A.store.set(BEST_KEY, String(s)); G.newBest = true; }
-    root.appendChild(mk("p", "kicker", T.result));
+    var s = G.score, n = G.n, p = G.pts, isBest = again === true ? G.newBest : p > best(G.mode);
+    if (again !== true && isBest) { A.store.set(bestKey(G.mode), String(p)); G.newBest = true; }
+    var rk = rankOf(p / G.max);
+    root.appendChild(mk("p", "kicker", T.result + " · " + (G.mode === "full" ? T.modeFull : T.modeQuick)));
     root.appendChild(mk("p", "gm-score", s + " " + T.of + " " + n, { tabindex: "-1", id: "gmHead" }));
-    var ratio = s / n;
-    var msg = ratio >= 0.95 ? T.m10 : ratio >= 0.75 ? T.m8 : ratio >= 0.5 ? T.m5 : T.m0;
-    root.appendChild(mk("p", "gm-lead", msg));
-    if (isBest && s > 0) root.appendChild(mk("p", "gm-new", T.newBest));
+    root.appendChild(mk("p", "gm-rightword", T.rightWord));
+    root.appendChild(mk("p", "gm-rank", T.rank + ": " + T.ranks[rk]));
+    root.appendChild(mk("p", "gm-lead", T.rankMsg[rk]));
+    if (isBest && p > 0) root.appendChild(mk("p", "gm-new", T.newBest));
+
+    var st = mk("div", "gm-stat");
+    function cell(a, b) { var c = mk("div"); c.appendChild(mk("b", "", a)); c.appendChild(mk("span", "", b)); st.appendChild(c); }
+    cell(p + " / " + G.max, T.pointsWord);
+    cell(String(G.bestStreak), T.streakWord);
+    cell(G.by[3][0] + " / " + G.by[3][1], T.lvl[2]);
+    root.appendChild(st);
+    root.appendChild(mk("p", "gm-split", T.lvl[0] + " " + G.by[1][0] + "/" + G.by[1][1] + "  ·  " + T.lvl[1] + " " + G.by[2][0] + "/" + G.by[2][1] + "  ·  " + T.lvl[2] + " " + G.by[3][0] + "/" + G.by[3][1]));
 
     if (G.missed.length) {
       root.appendChild(mk("p", "gm-lead", T.missed));
@@ -4482,20 +4814,20 @@ window.COR_DEO_NOTES = {
       bb.style.marginBottom = "16px"; bb.addEventListener("click", renderBonus); root.appendChild(bb);
     }
     var act = mk("div", "gm-actions");
-    var playBtn = mk("button", "btn btn-primary btn-xl", T.again, { type: "button" }); playBtn.addEventListener("click", function () { startGame(); scrollTop(); });
+    var playBtn = mk("button", "btn btn-primary btn-xl", T.again, { type: "button" }); playBtn.addEventListener("click", function () { startGame(G.mode); scrollTop(); });
     var home = mk("button", "btn btn-ghost", T.home, { type: "button" }); home.addEventListener("click", function () { renderIntro(); focusHead(); scrollTop(); });
     act.appendChild(playBtn); act.appendChild(home); root.appendChild(act);
-    live(T.result + ": " + s + " " + T.of + " " + n);
+    live(T.result + ": " + s + " " + T.of + " " + n + ". " + T.ranks[rk]);
     focusHead(); scrollTop();
   }
 
   /* ---------- Bonus: Karte "Der verlorene Sohn" (Vorderseite 71) – keine Punkte ---------- */
   var SON_FRONT = 71;
   var SONS = [
-    { s: "young", ref: "Lukas 15,13–20", de: "Ich habe mich von Gott entfernt und vieles verschleudert. Jetzt will ich umkehren.", en: "I drifted away from God and wasted a lot. Now I want to turn back." },
-    { s: "old", ref: "Lukas 15,28–30", de: "Ich diene treu und gehorsam – aber es ärgert mich, wenn Gott Menschen annimmt, die es „nicht verdient“ haben.", en: "I serve faithfully and obediently – but it annoys me when God welcomes people who “don’t deserve it”." },
-    { s: "young", ref: "Lukas 15,18–19", de: "Ich merke, dass ich am Ende bin, und sage: Ich bin es nicht mehr wert, dein Kind zu heißen.", en: "I realise I’m at the end and say: I’m no longer worthy to be called your child." },
-    { s: "old", ref: "Lukas 15,29", de: "Ich vergleiche mich mit anderen und denke: Ich habe doch immer alles richtig gemacht.", en: "I compare myself with others and think: I have always done everything right." }
+    { s: "young", ref: "Lk 15,13–20", de: "Ich habe mich von Gott entfernt und vieles verschleudert. Jetzt will ich umkehren.", en: "I drifted away from God and wasted a lot. Now I want to turn back." },
+    { s: "old", ref: "Lk 15,28–30", de: "Ich diene treu und gehorsam – aber es ärgert mich, wenn Gott Menschen annimmt, die es „nicht verdient“ haben.", en: "I serve faithfully and obediently – but it annoys me when God welcomes people who “don’t deserve it”." },
+    { s: "young", ref: "Lk 15,18–19", de: "Ich merke, dass ich am Ende bin, und sage: Ich bin es nicht mehr wert, dein Kind zu heißen.", en: "I realise I’m at the end and say: I’m no longer worthy to be called your child." },
+    { s: "old", ref: "Lk 15,29", de: "Ich vergleiche mich mit anderen und denke: Ich habe doch immer alles richtig gemacht.", en: "I compare myself with others and think: I have always done everything right." }
   ];
 
   function renderBonus() {
@@ -4541,13 +4873,19 @@ window.COR_DEO_NOTES = {
     focusHead(); scrollTop();
   }
 
-  /* Tasten: ← Warnung, → Vorbild (nur während einer Frage) */
+  /* Tasten: Typ "Vorbild/Warnung": ← Warnung, → Vorbild; Auswahlfragen: 1 bis 4 (nur während einer Frage) */
   document.addEventListener("keydown", function (e) {
     if (!G || G.locked || $("view-game").hidden) return;
     var t = e.target; if (t && (t.tagName === "TEXTAREA" || t.tagName === "INPUT")) return;
-    if (e.key === "ArrowLeft" && t && t.classList && t.classList.contains("tab")) return;
-    if (e.key === "ArrowLeft") { e.preventDefault(); answer("warn"); }
-    else if (e.key === "ArrowRight") { e.preventDefault(); answer("vor"); }
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var q = G.qs[G.i]; if (!q) return;
+    if (q.type === "vw") {
+      if (e.key === "ArrowLeft" && t && t.classList && t.classList.contains("tab")) return;
+      if (e.key === "ArrowLeft") { e.preventDefault(); answer("warn"); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); answer("vor"); }
+    } else if (/^[1-4]$/.test(e.key) && q.opts && q.opts[+e.key - 1] != null) {
+      e.preventDefault(); answer(+e.key - 1);
+    }
   });
 
   function init() {
@@ -4555,8 +4893,9 @@ window.COR_DEO_NOTES = {
     if (!A || !root) return;
     cards = A.cards; STR = A.STR;
     T = TXT[(A.CFG && A.CFG.uiLang) === "en" ? "en" : "de"];
-    buildPool();
-    if (pool.length < 4) { var tab = $("tab-game"); if (tab) tab.hidden = true; return; }      // zu wenige Karten: Tab ausblenden
+    buildPool(); buildIndex();
+    try { timed = A.store.get(TIMED_KEY) === "1"; } catch (e) {}
+    if (pool.length < 12) { var tab = $("tab-game"); if (tab) tab.hidden = true; return; }      // zu wenige Karten: Tab ausblenden
     renderIntro();
   }
 
