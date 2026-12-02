@@ -1613,7 +1613,7 @@ window.COR_DEO_CONFIG = {
 
      -------------------------------------------------------------------------*/
   imagePattern: "https://mechogh-jpg.github.io/Cor-Deo-cards/COR%20DEO-Karten-{n}.jpg",
-  imageCount:   122,
+  imageCount:   124,
   imagePad:     3,
 
   // Optional prefix added to relative paths in the list below (not to full
@@ -1717,6 +1717,7 @@ window.COR_DEO_META = {
   59: { title: "Bereitet zur ewigen Gemeinschaft", keywords: ["johannes", "14,2", "reicher", "jüngling", "henoch", "matthäus", "19", "hebräer", "11", "ewiges", "leben", "nachfolge", "eternal", "life"] },
   60: { title: "Wandeln in der Fülle von Gottes Willen", keywords: ["lebensreise", "wegweiser", "hingabe", "barmherzigkeit", "dienst", "gehorsam", "verwandlung", "gemeinschaft", "journey", "path"] },
   61: { title: "Anbetung", keywords: ["johannes", "4,23", "kain", "abel", "1", "mose", "4", "hebräer", "11", "anbetung", "gottesdienst", "geist", "wahrheit", "opfer", "gabe", "herz", "worship", "عبادة"] },
+  62: { title: "Gutes Tun & Zeugnis", keywords: ["1","petrus","2,15","heuchler","matthäus","6,1","cornelius","apostelgeschichte","10","gute","werke","zeugnis","licht","salz","vorbild","obrigkeit","lohn","applaus","tun","good","works","witness","أعمال","شهادة"] },
 };
 
 /* ----------------------------------------------------------------------------
@@ -1928,6 +1929,20 @@ window.COR_DEO_NOTES = {
       ["Anbetung wird ewig sein", "Im Himmel beten die Ältesten und eine große Schar aus allen Völkern Gott an. Was wir heute üben, setzt sich in der Ewigkeit fort."]
     ]}],
     question: "Bringe ich Gott heute nur eine Gabe oder mein ganzes Herz?"
+  },
+  62: {
+    title: "Gutes Tun: Wem gilt der Beifall?",
+    text: "Gute Werke können zwei Wege gehen. Die Heuchler tun Gutes, damit Menschen es sehen und sie loben. Cornelius, der römische Hauptmann, gab Almosen und betete, und Gott sah es. Jesus sagt, dass unser Licht vor den Menschen leuchten soll, damit sie den Vater im Himmel preisen.",
+    sections: [{ h: "Sieben Gedanken zu guten Werken", items: [
+      ["Gute Werke folgen der Gnade", "Wir sind aus Gnade durch Glauben gerettet, nicht aus Werken. Doch Gott hat gute Werke für uns vorbereitet, damit wir darin wandeln."],
+      ["Dein Licht soll leuchten", "Jesus nennt seine Nachfolger das Licht der Welt. Ihre guten Werke führen dazu, dass Menschen den Vater preisen, nicht sie selbst."],
+      ["Gutes Tun entkräftet Vorwürfe", "Petrus schreibt, dass Gott will, dass wir durch gutes Tun die Unwissenheit törichter Menschen zum Schweigen bringen, und dass wir ein gutes Gewissen bewahren."],
+      ["Nicht für den Applaus", "Jesus warnt davor, Gutes zu tun, um von Menschen gesehen zu werden. Wer im Verborgenen gibt, wird vom Vater belohnt, der ins Verborgene sieht."],
+      ["Gutes Zeugnis im Alltag", "Cornelius hatte ein gutes Zeugnis beim ganzen jüdischen Volk. Auch Titus soll in allem ein Vorbild guter Werke sein."],
+      ["Obrigkeit ehren, Gott gehorchen", "Petrus und Paulus rufen dazu auf, sich der staatlichen Ordnung unterzuordnen. Wo sie gegen Gottes Gebot steht, gilt: Man muss Gott mehr gehorchen als den Menschen."],
+      ["Nicht müde werden, Gutes zu tun", "Paulus ermutigt, im Gutestun nicht nachzulassen, denn zu seiner Zeit wird geerntet. Darum tun wir Gutes an allen, besonders an den Glaubensgenossen."]
+    ]}],
+    question: "Sehen Menschen in meinen Taten den Vater – oder nur mich?"
   },
   35: {
     title: "Gerechtigkeit in der Tat",
@@ -3821,7 +3836,7 @@ window.COR_DEO_NOTES = {
   var busy = false;
 
   function initPool() {
-    var DEFAULT = [7, 8, 18, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 32, 33, 34, 35, 36, 37, 38, 39, 40, 42, 43, 44, 45, 46, 47, 49, 50, 52, 53, 54, 55, 56, 59, 61];
+    var DEFAULT = [7, 8, 18, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 32, 33, 34, 35, 36, 37, 38, 39, 40, 42, 43, 44, 45, 46, 47, 49, 50, 52, 53, 54, 55, 56, 59, 61, 62];
     var wanted = (CFG.drawPool && CFG.drawPool.length) ? CFG.drawPool : DEFAULT;
     pool = wanted.filter(function (n) { return n >= 1 && n <= cards.length; });
     if (pool.length < 2) pool = cards.map(function (c) { return c.number; });
@@ -4302,6 +4317,7 @@ window.COR_DEO_NOTES = {
     { n: 111, th: "Dankt in allen Dingen", w: "Die Israeliten in der Wüste", wr: "2 Mo 16,3", v: "Habakuk", vr: "Hab 3,17–18", q: "Kann ich heute sagen: „Aber ich will mich freuen“?" },
     { n: 117, th: "Bereitet zur ewigen Gemeinschaft", w: "Der reiche Jüngling", wr: "Mt 19,16–22", v: "Henoch", vr: "1 Mo 5,24; Hebr 11,5", q: "Was hält mich zurück, Jesus ganz zu folgen und die ewige Gemeinschaft zu ergreifen?" },
     { n: 121, th: "Anbetung", w: "Kain", wr: "1 Mo 4,3–7", v: "Abel", vr: "1 Mo 4,4; Hebr 11,4", q: "Bete ich Gott von Herzen an – oder bringe ich nur eine Gabe?" },
+    { n: 123, th: "Gutes Tun & Zeugnis", w: "Die Heuchler", wr: "Mt 6,1–4", v: "Cornelius", vr: "Apg 10,2.4.22", q: "Sehen Menschen in meinen Taten den Vater – oder nur mich?" },
   ];
 
   /* Für das Großansicht-Fenster: Karte -> wer links (Warnung) und wer rechts (Vorbild) steht.
@@ -5067,7 +5083,7 @@ window.COR_DEO_NOTES = {
       text: "Ein verwandeltes Leben trägt Frucht: Charakter und Taten, die anderen guttun und den Vater ehren. Frucht wächst, wo wir am Weinstock bleiben.",
       refs: "Johannes 15,5–8 · Galater 5,22–23 · Lukas 13,6–9",
       q: "Welche Frucht sollte in meinem Leben deutlicher zu sehen sein?",
-      lights: [30], more: [31] },
+      lights: [30], more: [31, 62] },
     { id: "dienst", g: "frucht", name: "Dienst",
       text: "Groß ist, wer dient. Jesus wäscht Füße, und Treue im Kleinen zählt bei Gott mehr als Beifall.",
       refs: "Galater 5,13 · Johannes 13,1–17 · 1. Korinther 4,2",
