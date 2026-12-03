@@ -1613,7 +1613,7 @@ window.COR_DEO_CONFIG = {
 
      -------------------------------------------------------------------------*/
   imagePattern: "https://mechogh-jpg.github.io/Cor-Deo-cards/COR%20DEO-Karten-{n}.jpg",
-  imageCount:   130,
+  imageCount:   132,
   imagePad:     3,
 
   // Optional prefix added to relative paths in the list below (not to full
@@ -1721,6 +1721,7 @@ window.COR_DEO_META = {
   63: { title: "Treue im Alltag", keywords: ["epheser","6,6","gehasi","2","könige","5","bezalel","2","mose","31","treue","alltag","arbeit","beruf","dienst","gier","habgier","begabung","fleiß","ehrlichkeit","gabe","geist","work","faithfulness","أمانة","عمل"] },
   64: { title: "Gemeinde & Gemeinschaft", keywords: ["hebräer","10,24","diotrephes","3","johannes","urgemeinde","apostelgeschichte","2,42","gemeinde","gemeinschaft","familie","leib","glieder","einheit","vorrang","stolz","kirche","brotbrechen","fellowship","church","كنيسة","شركة"] },
   65: { title: "Großzügig und aufrichtig", keywords: ["korinther","9,6","9,7","ananias","saphira","apostelgeschichte","5","barnabas","4,36","geben","großzügigkeit","grosszügigkeit","spenden","opfer","geld","geber","heuchelei","dankbarkeit","giving","generosity","كرم","عطاء"] },
+  66: { title: "Vertrauen statt Sorge", keywords: ["matthäus","6,25","sorge","sorgen","vertrauen","versorgung","murren","2","mose","16","manna","witwe","zarpat","elia","könige","17","brot","angst","fürsorge","worry","trust","provision","قلق","ثقة"] },
 };
 
 /* ----------------------------------------------------------------------------
@@ -1988,6 +1989,20 @@ window.COR_DEO_NOTES = {
       ["Gott versorgt, was wir brauchen", "Paulus dankt den Philippern für ihre Gabe und verheißt, dass Gott allen ihren Mangel ausfüllen wird. Gott gibt Genüge, damit wir zu jedem guten Werk reich sind."]
     ]}],
     question: "Gebe ich fröhlich von Herzen – oder nur für den Eindruck?"
+  },
+  66: {
+    title: "Vertrauen statt Sorge",
+    text: "In der Wüste murrte eine Gruppe über leere Töpfe, während das Manna schon auf dem Boden lag. Die Witwe von Zarpat hatte nur eine Handvoll Mehl und etwas Öl und backte doch zuerst für den Propheten Elia. Jesus sagt in der Bergpredigt, dass der Vater die Vögel nährt und die Blumen kleidet und uns noch viel mehr versorgt.",
+    sections: [{ h: "Sieben Gedanken zu Gottes Fürsorge", items: [
+      ["Der Vater sorgt für dich", "Jesus zeigt auf die Vögel am Himmel: Sie säen nicht und ernten nicht, und der himmlische Vater ernährt sie. Wir sind ihm wertvoller als sie."],
+      ["Sein Reich zuerst suchen", "Nicht Planen ist verboten, sondern die Sorge, die den ersten Platz einnimmt. Wer zuerst nach Gottes Reich fragt, dem wird das Übrige hinzugefügt."],
+      ["Alle Sorge auf ihn werfen", "Petrus ruft dazu auf, alle Sorge auf Gott zu werfen, weil er für uns sorgt. Paulus verbindet Gebet und Dank mit dem Frieden, der das Herz bewahrt."],
+      ["Er kennt unseren Bedarf", "Der Vater weiß, was wir brauchen, bevor wir bitten. Der Psalm sagt, wer den Herrn sucht, dem mangelt es an nichts Gutem."],
+      ["Das tägliche Brot", "Jesus lehrt, um das tägliche Brot zu bitten. In der Wüste gab Gott das Manna für jeden Tag, damit das Volk lernt, ihm zu vertrauen."],
+      ["Gott ist treu in der Not", "Der Hirte begleitet auch durch das dunkle Tal. Bei der Witwe von Zarpat ging das Mehl nicht aus, und das Öl versiegte nicht, wie Elia es gesagt hatte."],
+      ["Der morgige Tag liegt in seiner Hand", "Jesus sagt, dass jeder Tag seine eigene Plage hat. Jakobus erinnert, dass wir planen dürfen, wenn der Herr will, und im Wissen, dass er das Morgen kennt."]
+    ]}],
+    question: "Vertraue ich auf seine Versorgung – oder beherrscht mich die Sorge?"
   },
   35: {
     title: "Gerechtigkeit in der Tat",
@@ -3881,7 +3896,7 @@ window.COR_DEO_NOTES = {
   var busy = false;
 
   function initPool() {
-    var DEFAULT = [7, 8, 18, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 32, 33, 34, 35, 36, 37, 38, 39, 40, 42, 43, 44, 45, 46, 47, 49, 50, 52, 53, 54, 55, 56, 59, 61, 62, 63, 64, 65];
+    var DEFAULT = [7, 8, 18, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 32, 33, 34, 35, 36, 37, 38, 39, 40, 42, 43, 44, 45, 46, 47, 49, 50, 52, 53, 54, 55, 56, 59, 61, 62, 63, 64, 65, 66];
     var wanted = (CFG.drawPool && CFG.drawPool.length) ? CFG.drawPool : DEFAULT;
     pool = wanted.filter(function (n) { return n >= 1 && n <= cards.length; });
     if (pool.length < 2) pool = cards.map(function (c) { return c.number; });
@@ -4366,6 +4381,7 @@ window.COR_DEO_NOTES = {
     { n: 125, th: "Treue im Alltag", w: "Gehasi", wr: "2 Kön 5,20–27", v: "Bezalel", vr: "2 Mo 31,1–5", q: "Diene ich Gott mit meinen Gaben – oder meinem Vorteil?" },
     { n: 127, th: "Gemeinde & Gemeinschaft", w: "Diotrephes", wr: "3 Joh 9–10", v: "Die Urgemeinde", vr: "Apg 2,42–47", q: "Diene ich seiner Gemeinde – oder suche ich meinen Vorrang?" },
     { n: 129, th: "Großzügig und aufrichtig", w: "Ananias und Saphira", wr: "Apg 5,1–11", v: "Barnabas", vr: "Apg 4,36–37", q: "Gebe ich fröhlich von Herzen – oder nur für den Eindruck?" },
+    { n: 131, th: "Vertrauen statt Sorge", w: "Das Murren", wr: "2 Mo 16,2–3", v: "Witwe von Zarpat", vr: "1 Kön 17,8–16", q: "Vertraue ich auf seine Versorgung – oder beherrscht mich die Sorge?" },
   ];
 
   /* Für das Großansicht-Fenster: Karte -> wer links (Warnung) und wer rechts (Vorbild) steht.
@@ -5053,7 +5069,7 @@ window.COR_DEO_NOTES = {
       text: "Vertrauen ist Glaube im Alltag. Gott kennt den Weg und den richtigen Zeitpunkt, auch wenn ich beides noch nicht erkenne.",
       refs: "Sprüche 3,5–6 · Psalm 32,8 · Epheser 1,11",
       q: "Worauf verlasse ich mich gerade mehr als auf Gott?",
-      lights: [49], more: [4, 51] },
+      lights: [49], more: [4, 51, 66] },
     { id: "hoffnung", g: "quelle", name: "Hoffnung",
       text: "Hoffnung ist die feste Erwartung, dass Gott zu Seinem Ziel kommt, auch wenn ich es noch nicht sehe. Sie hält mich im Dunkeln auf dem Weg.",
       refs: "Römer 15,13 · Römer 5,3–5 · Hebräer 6,19",
