@@ -1404,7 +1404,7 @@ html, body {
       <div class="container wl" id="wlRoot"></div>
     </section>
 
-    <!-- ======================  VIEW 3: LIBRARY (all 60 cards)  ====================== -->
+    <!-- ======================  VIEW 3: LIBRARY (all 67 cards)  ====================== -->
     <div class="view" id="view-library" data-view="library" role="tabpanel" aria-labelledby="tab-library" hidden>
 
     <!-- ---------- Card of the Day ---------- -->
@@ -1613,7 +1613,7 @@ window.COR_DEO_CONFIG = {
 
      -------------------------------------------------------------------------*/
   imagePattern: "https://mechogh-jpg.github.io/Cor-Deo-cards/COR%20DEO-Karten-{n}.jpg",
-  imageCount:   132,
+  imageCount:   134,
   imagePad:     3,
 
   // Optional prefix added to relative paths in the list below (not to full
@@ -1630,7 +1630,7 @@ window.COR_DEO_CONFIG = {
    B) YOUR IMAGE URLS  ▼▼▼  PASTE THEM HERE  ▼▼▼
    ----------------------------------------------------------------------------
    • One URL per line, in quotes, followed by a comma.
-   • Front, back, front, back ... (120 entries = 60 cards).
+   • Front, back, front, back ... (134 entries = 67 cards).
    • Accepted: full https:// URLs, relative paths (images/001.jpg), and even
      Google Drive "share" links (they are converted automatically).
    • Best reliability: host the images inside this same GitHub repository.
@@ -1650,7 +1650,7 @@ window.COR_DEO_IMAGES = [
 /* ----------------------------------------------------------------------------
    C) OPTIONAL CARD TITLES & SEARCH KEYWORDS
    ----------------------------------------------------------------------------
-   Titles and keywords for all 60 cards (read from the cards themselves).
+   Titles and keywords for all 67 cards (read from the cards themselves).
    The key is the card number (1–60). The search box looks at the title and the
    keywords (German, English and Arabic), and also still finds cards by number
    ("7", "#7", "10-20"). Edit any line freely; cards without an entry show "Card N".
@@ -1722,6 +1722,7 @@ window.COR_DEO_META = {
   64: { title: "Gemeinde & Gemeinschaft", keywords: ["hebräer","10,24","diotrephes","3","johannes","urgemeinde","apostelgeschichte","2,42","gemeinde","gemeinschaft","familie","leib","glieder","einheit","vorrang","stolz","kirche","brotbrechen","fellowship","church","كنيسة","شركة"] },
   65: { title: "Großzügig und aufrichtig", keywords: ["korinther","9,6","9,7","ananias","saphira","apostelgeschichte","5","barnabas","4,36","geben","großzügigkeit","grosszügigkeit","spenden","opfer","geld","geber","heuchelei","dankbarkeit","giving","generosity","كرم","عطاء"] },
   66: { title: "Vertrauen statt Sorge", keywords: ["matthäus","6,25","sorge","sorgen","vertrauen","versorgung","murren","2","mose","16","manna","witwe","zarpat","elia","könige","17","brot","angst","fürsorge","worry","trust","provision","قلق","ثقة"] },
+  67: { title: "Fest stehen im Glauben", keywords: ["epheser","6,10","judas","iskariot","matthäus","26","hiob","hi","1,20","standhalten","standhaft","glaube","treue","verlust","leid","versuchung","waffenrüstung","ausharren","endurance","steadfast","ثبات","أيوب"] },
 };
 
 /* ----------------------------------------------------------------------------
@@ -2003,6 +2004,20 @@ window.COR_DEO_NOTES = {
       ["Der morgige Tag liegt in seiner Hand", "Jesus sagt, dass jeder Tag seine eigene Plage hat. Jakobus erinnert, dass wir planen dürfen, wenn der Herr will, und im Wissen, dass er das Morgen kennt."]
     ]}],
     question: "Vertraue ich auf seine Versorgung – oder beherrscht mich die Sorge?"
+  },
+  67: {
+    title: "Standhalten: Wenn es etwas kostet",
+    text: "Judas hielt die Silberstücke in der Hand und ließ sich von seinem Herzen verführen. Hiob verlor Besitz und Kinder, fiel zur Erde und betete trotzdem an. Er hatte nicht keine Fragen, aber er ließ Gott nicht los. Paulus ruft die Epheser auf, stark zu sein in der Kraft des Herrn und die ganze Waffenrüstung Gottes anzuziehen, um standzuhalten.",
+    sections: [{ h: "Sieben Gedanken zum Standhalten", items: [
+      ["Stark in seiner Kraft", "Paulus sagt, wir sollen stark werden in der Kraft seiner Stärke, nicht in der eigenen. Auch Timotheus wird zur Stärke in der Gnade ermutigt."],
+      ["Wachsam bleiben", "Wer meint zu stehen, soll zusehen, dass er nicht fällt. Gott lässt keine Versuchung zu, die wir nicht tragen können, und schafft den Ausweg."],
+      ["Die ganze Waffenrüstung Gottes", "Wahrheit, Gerechtigkeit, Friedensbotschaft, Glaube, Heil und das Wort Gottes. Der Kampf gilt nicht Menschen, sondern den geistlichen Mächten."],
+      ["Treu auch im Verlust", "Hiob verlor alles und sagte, dass der Herr gegeben und genommen hat. Er hielt an Gott fest und bekannte, dass sein Erlöser lebt. Sein Leiden war nicht Strafe für eigene Schuld."],
+      ["Beten zu jeder Zeit", "Paulus schließt die Rüstung mit dem Gebet im Geist zu jeder Zeit. Beten ohne Unterlass ist der Atem des Standhaltens."],
+      ["Gemeinsam stehen wir fester", "Zwei sind besser dran als einer, und eine dreifache Schnur reißt nicht so bald. Die Starken sollen die Schwachheiten der Schwachen tragen."],
+      ["Wer ausharrt, empfängt die Krone", "Wer in der Versuchung bewährt ist, empfängt die Krone des Lebens, die Gott denen verheißen hat, die ihn lieben. Gott ruft zur Treue bis zum Ende."]
+    ]}],
+    question: "Halte ich an Gott fest – auch wenn es mich etwas kostet?"
   },
   35: {
     title: "Gerechtigkeit in der Tat",
@@ -3896,7 +3911,7 @@ window.COR_DEO_NOTES = {
   var busy = false;
 
   function initPool() {
-    var DEFAULT = [7, 8, 18, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 32, 33, 34, 35, 36, 37, 38, 39, 40, 42, 43, 44, 45, 46, 47, 49, 50, 52, 53, 54, 55, 56, 59, 61, 62, 63, 64, 65, 66];
+    var DEFAULT = [7, 8, 18, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 32, 33, 34, 35, 36, 37, 38, 39, 40, 42, 43, 44, 45, 46, 47, 49, 50, 52, 53, 54, 55, 56, 59, 61, 62, 63, 64, 65, 66, 67];
     var wanted = (CFG.drawPool && CFG.drawPool.length) ? CFG.drawPool : DEFAULT;
     pool = wanted.filter(function (n) { return n >= 1 && n <= cards.length; });
     if (pool.length < 2) pool = cards.map(function (c) { return c.number; });
@@ -4382,6 +4397,7 @@ window.COR_DEO_NOTES = {
     { n: 127, th: "Gemeinde & Gemeinschaft", w: "Diotrephes", wr: "3 Joh 9–10", v: "Die Urgemeinde", vr: "Apg 2,42–47", q: "Diene ich seiner Gemeinde – oder suche ich meinen Vorrang?" },
     { n: 129, th: "Großzügig und aufrichtig", w: "Ananias und Saphira", wr: "Apg 5,1–11", v: "Barnabas", vr: "Apg 4,36–37", q: "Gebe ich fröhlich von Herzen – oder nur für den Eindruck?" },
     { n: 131, th: "Vertrauen statt Sorge", w: "Das Murren", wr: "2 Mo 16,2–3", v: "Witwe von Zarpat", vr: "1 Kön 17,8–16", q: "Vertraue ich auf seine Versorgung – oder beherrscht mich die Sorge?" },
+    { n: 133, th: "Fest stehen im Glauben", w: "Judas Iskariot", wr: "Mt 26,14–16", v: "Hiob", vr: "Hi 1,20–22", q: "Halte ich an Gott fest – auch wenn es mich etwas kostet?" },
   ];
 
   /* Für das Großansicht-Fenster: Karte -> wer links (Warnung) und wer rechts (Vorbild) steht.
@@ -5141,7 +5157,7 @@ window.COR_DEO_NOTES = {
       text: "Zum Willen Gottes gehört auch das Durchhalten: im Warten, im Gegenwind, ja im Leiden um des Guten willen. Gott gebraucht es zur Reifung.",
       refs: "1. Petrus 3,17 · 1. Petrus 4,19 · Hebräer 12,1–2 · Jakobus 1,2–4",
       q: "Wo bin ich müde geworden, und wen darf ich um Beistand bitten?",
-      lights: [43, 53], more: [15] },
+      lights: [43, 53], more: [15, 67] },
 
     { id: "frucht", g: "frucht", name: "Fruchtbarkeit",
       text: "Ein verwandeltes Leben trägt Frucht: Charakter und Taten, die anderen guttun und den Vater ehren. Frucht wächst, wo wir am Weinstock bleiben.",
