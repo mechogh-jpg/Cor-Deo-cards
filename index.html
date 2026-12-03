@@ -1613,7 +1613,7 @@ window.COR_DEO_CONFIG = {
 
      -------------------------------------------------------------------------*/
   imagePattern: "https://mechogh-jpg.github.io/Cor-Deo-cards/COR%20DEO-Karten-{n}.jpg",
-  imageCount:   126,
+  imageCount:   128,
   imagePad:     3,
 
   // Optional prefix added to relative paths in the list below (not to full
@@ -1719,6 +1719,7 @@ window.COR_DEO_META = {
   61: { title: "Anbetung", keywords: ["johannes", "4,23", "kain", "abel", "1", "mose", "4", "hebräer", "11", "anbetung", "gottesdienst", "geist", "wahrheit", "opfer", "gabe", "herz", "worship", "عبادة"] },
   62: { title: "Gutes Tun & Zeugnis", keywords: ["1","petrus","2,15","heuchler","matthäus","6,1","cornelius","apostelgeschichte","10","gute","werke","zeugnis","licht","salz","vorbild","obrigkeit","lohn","applaus","tun","good","works","witness","أعمال","شهادة"] },
   63: { title: "Treue im Alltag", keywords: ["epheser","6,6","gehasi","2","könige","5","bezalel","2","mose","31","treue","alltag","arbeit","beruf","dienst","gier","habgier","begabung","fleiß","ehrlichkeit","gabe","geist","work","faithfulness","أمانة","عمل"] },
+  64: { title: "Gemeinde & Gemeinschaft", keywords: ["hebräer","10,24","diotrephes","3","johannes","urgemeinde","apostelgeschichte","2,42","gemeinde","gemeinschaft","familie","leib","glieder","einheit","vorrang","stolz","kirche","brotbrechen","fellowship","church","كنيسة","شركة"] },
 };
 
 /* ----------------------------------------------------------------------------
@@ -1958,6 +1959,20 @@ window.COR_DEO_NOTES = {
       ["Gott belohnt treue Arbeit", "Der Lohn ist Gnade, nicht Verdienst: Gott vergisst keinen Dienst. Darum ist die Arbeit im Herrn nie vergeblich."]
     ]}],
     question: "Diene ich Gott mit meinen Gaben – oder meinem Vorteil?"
+  },
+  64: {
+    title: "Gemeinde: Dienen statt Vorrang",
+    text: "Diotrephes wollte in der Gemeinde der Erste sein und nahm die Boten des Apostels nicht auf. Die Urgemeinde in Jerusalem blieb in der Lehre der Apostel, in der Gemeinschaft, im Brotbrechen und im Gebet. Der Hebräerbrief ruft dazu auf, einander zur Liebe und zu guten Werken anzuspornen und die Versammlung nicht zu verlassen.",
+    sections: [{ h: "Sieben Gedanken zur Gemeinde als Familie Gottes", items: [
+      ["Zusammenkommen statt fernbleiben", "Der Hebräerbrief mahnt, die eigene Versammlung nicht zu verlassen, sondern einander zu ermutigen. In Jerusalem waren die Gläubigen täglich einmütig beieinander."],
+      ["Lehre, Gemeinschaft, Gebet", "Die erste Gemeinde blieb beständig in der Lehre der Apostel, in der Gemeinschaft, im Brotbrechen und in den Gebeten. Aus diesem Leben wuchs Freude und Zulauf."],
+      ["Einer trägt des anderen Last", "Paulus ruft dazu auf, einander die Lasten zu tragen und mit den Fröhlichen und den Weinenden mitzuleben."],
+      ["Ein Leib, viele Glieder", "Im Bild vom Leib zeigt Paulus, dass jedes Glied gebraucht wird und keines auf das andere herabsehen darf."],
+      ["Einheit in Liebe und Demut", "Jesus nennt die Liebe untereinander das Erkennungszeichen seiner Jünger. Paulus bittet, die Einheit des Geistes in Demut und Sanftmut zu bewahren."],
+      ["Leiten heißt dienen", "Wer der Erste sein will, soll der Diener aller sein. Petrus ermahnt die Ältesten, nicht zu herrschen, sondern Vorbild der Herde zu sein. Diotrephes ist das Gegenbild."],
+      ["Vergeben und ertragen", "Paulus nennt herzliches Erbarmen, Güte, Demut und Geduld. Wer einander erträgt und vergibt, wird von der Liebe zusammengehalten."]
+    ]}],
+    question: "Diene ich seiner Gemeinde – oder suche ich meinen Vorrang?"
   },
   35: {
     title: "Gerechtigkeit in der Tat",
@@ -3851,7 +3866,7 @@ window.COR_DEO_NOTES = {
   var busy = false;
 
   function initPool() {
-    var DEFAULT = [7, 8, 18, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 32, 33, 34, 35, 36, 37, 38, 39, 40, 42, 43, 44, 45, 46, 47, 49, 50, 52, 53, 54, 55, 56, 59, 61, 62, 63];
+    var DEFAULT = [7, 8, 18, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 32, 33, 34, 35, 36, 37, 38, 39, 40, 42, 43, 44, 45, 46, 47, 49, 50, 52, 53, 54, 55, 56, 59, 61, 62, 63, 64];
     var wanted = (CFG.drawPool && CFG.drawPool.length) ? CFG.drawPool : DEFAULT;
     pool = wanted.filter(function (n) { return n >= 1 && n <= cards.length; });
     if (pool.length < 2) pool = cards.map(function (c) { return c.number; });
@@ -4334,6 +4349,7 @@ window.COR_DEO_NOTES = {
     { n: 121, th: "Anbetung", w: "Kain", wr: "1 Mo 4,3–7", v: "Abel", vr: "1 Mo 4,4; Hebr 11,4", q: "Bete ich Gott von Herzen an – oder bringe ich nur eine Gabe?" },
     { n: 123, th: "Gutes Tun & Zeugnis", w: "Die Heuchler", wr: "Mt 6,1–4", v: "Cornelius", vr: "Apg 10,2.4.22", q: "Sehen Menschen in meinen Taten den Vater – oder nur mich?" },
     { n: 125, th: "Treue im Alltag", w: "Gehasi", wr: "2 Kön 5,20–27", v: "Bezalel", vr: "2 Mo 31,1–5", q: "Diene ich Gott mit meinen Gaben – oder meinem Vorteil?" },
+    { n: 127, th: "Gemeinde & Gemeinschaft", w: "Diotrephes", wr: "3 Joh 9–10", v: "Die Urgemeinde", vr: "Apg 2,42–47", q: "Diene ich seiner Gemeinde – oder suche ich meinen Vorrang?" },
   ];
 
   /* Für das Großansicht-Fenster: Karte -> wer links (Warnung) und wer rechts (Vorbild) steht.
@@ -5119,7 +5135,7 @@ window.COR_DEO_NOTES = {
       text: "Wir sind Kinder, im Plural. Gottes Wille wird gemeinsam gelebt: in Einheit, Ermutigung und gegenseitigem Tragen. Niemand wächst allein.",
       refs: "Johannes 17,20–23 · Epheser 4,1–6 · Hebräer 10,24–25",
       q: "Wem in meiner Gemeinde kann ich heute Mut machen?",
-      lights: [40], more: [3, 39] },
+      lights: [40], more: [3, 39, 64] },
 
     { id: "juenger", g: "ziel", name: "Jüngerschaft",
       text: "Nachfolge heißt lernen, mit Jesus zu leben, und das an andere weiterzugeben. Wie Elisa bei Elia gehen wir mit und lassen alles andere zurück.",
