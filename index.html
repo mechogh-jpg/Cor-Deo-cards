@@ -1404,7 +1404,7 @@ html, body {
       <div class="container wl" id="wlRoot"></div>
     </section>
 
-    <!-- ======================  VIEW 3: LIBRARY (all 68 cards)  ====================== -->
+    <!-- ======================  VIEW 3: LIBRARY (all 69 cards)  ====================== -->
     <div class="view" id="view-library" data-view="library" role="tabpanel" aria-labelledby="tab-library" hidden>
 
     <!-- ---------- Card of the Day ---------- -->
@@ -1613,7 +1613,7 @@ window.COR_DEO_CONFIG = {
 
      -------------------------------------------------------------------------*/
   imagePattern: "https://mechogh-jpg.github.io/Cor-Deo-cards/COR%20DEO-Karten-{n}.jpg",
-  imageCount:   136,
+  imageCount:   138,
   imagePad:     3,
 
   // Optional prefix added to relative paths in the list below (not to full
@@ -1630,7 +1630,7 @@ window.COR_DEO_CONFIG = {
    B) YOUR IMAGE URLS  ▼▼▼  PASTE THEM HERE  ▼▼▼
    ----------------------------------------------------------------------------
    • One URL per line, in quotes, followed by a comma.
-   • Front, back, front, back ... (136 entries = 68 cards).
+   • Front, back, front, back ... (138 entries = 69 cards).
    • Accepted: full https:// URLs, relative paths (images/001.jpg), and even
      Google Drive "share" links (they are converted automatically).
    • Best reliability: host the images inside this same GitHub repository.
@@ -1650,7 +1650,7 @@ window.COR_DEO_IMAGES = [
 /* ----------------------------------------------------------------------------
    C) OPTIONAL CARD TITLES & SEARCH KEYWORDS
    ----------------------------------------------------------------------------
-   Titles and keywords for all 68 cards (read from the cards themselves).
+   Titles and keywords for all 69 cards (read from the cards themselves).
    The key is the card number (1–60). The search box looks at the title and the
    keywords (German, English and Arabic), and also still finds cards by number
    ("7", "#7", "10-20"). Edit any line freely; cards without an entry show "Card N".
@@ -1724,6 +1724,7 @@ window.COR_DEO_META = {
   66: { title: "Vertrauen statt Sorge", keywords: ["matthäus","6,25","sorge","sorgen","vertrauen","versorgung","murren","2","mose","16","manna","witwe","zarpat","elia","könige","17","brot","angst","fürsorge","worry","trust","provision","قلق","ثقة"] },
   67: { title: "Fest stehen im Glauben", keywords: ["epheser","6,10","judas","iskariot","matthäus","26","hiob","hi","1,20","standhalten","standhaft","glaube","treue","verlust","leid","versuchung","waffenrüstung","ausharren","endurance","steadfast","ثبات","أيوب"] },
   68: { title: "Glaube im Familienkreis", keywords: ["5","mose","6,6","eli","samuel","1","lois","eunike","timotheus","2","familie","eltern","kinder","erziehung","haus","glaube","weitergeben","vorbild","ehe","family","parents","children","أسرة","عائلة"] },
+  69: { title: "Worte zum Aufbauen", keywords: ["epheser","4,29","sprüche","15,1","1","könige","12","rehabeam","älteste","zunge","worte","reden","sprache","wort","aufbauen","sanft","antwort","jakobus","3","lästern","verleumdung","tongue","words","speech","لسان","كلام","كلمات"] },
 };
 
 /* ----------------------------------------------------------------------------
@@ -2033,6 +2034,20 @@ window.COR_DEO_NOTES = {
       ["Ich und mein Haus dienen dem Herrn", "Josua stellte das Volk vor die Wahl und entschied für sich und sein Haus. Auch der Kerkermeister von Philippi kam mit seinem Haus zum Glauben."]
     ]}],
     question: "Gebe ich den Glauben weiter – durch Wort und Vorbild?"
+  },
+  69: {
+    title: "Worte zum Aufbauen",
+    text: "Rehabeam, der junge König, bekam den Rat der Ältesten, dem Volk freundlich zu antworten. Er verwarf ihn und antwortete hart, und das Reich zerbrach. Der Epheserbrief ruft dazu auf, nur Worte zu reden, die aufbauen und Gnade geben. Das Buch der Sprüche sagt, dass eine sanfte Antwort den Zorn abwendet.",
+    sections: [{ h: "Sieben Gedanken zur Zunge", items: [
+      ["Worte haben Macht", "Das Buch der Sprüche sagt, dass Tod und Leben in der Gewalt der Zunge liegen. Jakobus vergleicht sie mit einem kleinen Steuerruder und einem Funken, der einen Wald entzündet."],
+      ["Aufbauen statt zerstören", "Paulus schreibt, dass kein faules Wort aus dem Mund kommen soll, sondern ein gutes Wort zur Erbauung, das den Hörern Gnade vermittelt. Die Gemeinde in Thessalonich soll einander aufbauen."],
+      ["Sanft antworten", "Eine sanfte Antwort wendet den Zorn ab. Paulus wünscht, dass die Rede immer freundlich und mit Salz gewürzt ist."],
+      ["Wahrhaftig reden", "Der Epheserbrief ruft dazu auf, die Lüge abzulegen und die Wahrheit zu reden. Jesus sagt, dass dein Ja ein Ja und dein Nein ein Nein sein soll."],
+      ["Nicht über andere herziehen", "Jakobus mahnt, nicht übereinander zu reden. Das Buch der Sprüche warnt vor dem, der Geheimnisse weiterträgt."],
+      ["Das Herz prägt den Mund", "Jesus sagt, dass der Mund redet, wovon das Herz voll ist, und dass wir für unnütze Worte Rechenschaft geben. Das Herz braucht darum zuerst Gottes Wirken, nicht nur bessere Vorsätze."],
+      ["Gott bewahrt meinen Mund", "Niemand kann die Zunge allein zähmen. Darum bittet der Psalmist, dass Gott eine Wache vor seinen Mund stellt."]
+    ]}],
+    question: "Bauen meine Worte andere auf?"
   },
   35: {
     title: "Gerechtigkeit in der Tat",
@@ -3926,7 +3941,7 @@ window.COR_DEO_NOTES = {
   var busy = false;
 
   function initPool() {
-    var DEFAULT = [7, 8, 18, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 32, 33, 34, 35, 36, 37, 38, 39, 40, 42, 43, 44, 45, 46, 47, 49, 50, 52, 53, 54, 55, 56, 59, 61, 62, 63, 64, 65, 66, 67, 68];
+    var DEFAULT = [7, 8, 18, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 32, 33, 34, 35, 36, 37, 38, 39, 40, 42, 43, 44, 45, 46, 47, 49, 50, 52, 53, 54, 55, 56, 59, 61, 62, 63, 64, 65, 66, 67, 68, 69];
     var wanted = (CFG.drawPool && CFG.drawPool.length) ? CFG.drawPool : DEFAULT;
     pool = wanted.filter(function (n) { return n >= 1 && n <= cards.length; });
     if (pool.length < 2) pool = cards.map(function (c) { return c.number; });
@@ -4414,6 +4429,7 @@ window.COR_DEO_NOTES = {
     { n: 131, th: "Vertrauen statt Sorge", w: "Das Murren", wr: "2 Mo 16,2–3", v: "Witwe von Zarpat", vr: "1 Kön 17,8–16", q: "Vertraue ich auf seine Versorgung – oder beherrscht mich die Sorge?" },
     { n: 133, th: "Fest stehen im Glauben", w: "Judas Iskariot", wr: "Mt 26,14–16", v: "Hiob", vr: "Hi 1,20–22", q: "Halte ich an Gott fest – auch wenn es mich etwas kostet?" },
     { n: 135, th: "Glaube im Familienkreis", w: "Eli", wr: "1 Sam 2,29; 3,13", v: "Lois und Eunike", vr: "2 Tim 1,5", q: "Gebe ich den Glauben weiter – durch Wort und Vorbild?" },
+    { n: 137, th: "Worte zum Aufbauen", w: "Rehabeam", wr: "1 Kön 12,13–14", v: "Die Ältesten", vr: "1 Kön 12,6–7", q: "Bauen meine Worte andere auf?" },
   ];
 
   /* Für das Großansicht-Fenster: Karte -> wer links (Warnung) und wer rechts (Vorbild) steht.
@@ -5194,7 +5210,7 @@ window.COR_DEO_NOTES = {
       text: "Selig sind, die Frieden stiften. Frieden suchen heißt oft: den ersten Schritt gehen, auch wenn ich im Recht bin.",
       refs: "Matthäus 5,9 · Römer 12,18 · 1. Samuel 25",
       q: "Mit wem mache ich heute den ersten Schritt zum Frieden?",
-      lights: [38], more: [] },
+      lights: [38], more: [69] },
     { id: "gemeinde", g: "frucht", name: "Gemeinde",
       text: "Wir sind Kinder, im Plural. Gottes Wille wird gemeinsam gelebt: in Einheit, Ermutigung und gegenseitigem Tragen. Niemand wächst allein.",
       refs: "Johannes 17,20–23 · Epheser 4,1–6 · Hebräer 10,24–25",

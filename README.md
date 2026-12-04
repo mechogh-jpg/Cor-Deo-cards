@@ -1,6 +1,6 @@
 # COR DEO — Interactive Card Deck
 
-A premium, responsive 3D flip-card deck (68 cards, 136 images) built with plain HTML, CSS and JavaScript.
+A premium, responsive 3D flip-card deck (69 cards, 138 images) built with plain HTML, CSS and JavaScript.
 No frameworks, no build step. Made to be hosted on GitHub Pages and embedded in Google Sites.
 
 ## Folder structure
