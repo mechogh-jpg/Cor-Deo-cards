@@ -1,14 +1,14 @@
 /* COR DEO – service worker
    - Seite (index.html): zuerst Netzwerk, bei fehlender Verbindung Cache  -> Updates erscheinen sofort, App läuft auch offline.
    - Bilder, Icons, Manifest: zuerst Cache, dann Netzwerk (jede angesehene Karte bleibt offline verfügbar).
-   - Alle 140 Kartenbilder werden auf Wunsch der Seite (Nachricht "precache") im Hintergrund vorab geladen,
+   - Alle 142 Kartenbilder werden auf Wunsch der Seite (Nachricht "precache") im Hintergrund vorab geladen,
      damit das ganze Kartenset offline funktioniert. Die Bilder liegen in einem eigenen Cache (IMG_CACHE),
      sodass ein Update der Seite (VERSION erhöhen) die ~7,6 MB nicht erneut herunterlädt.
    - Fremde Adressen werden nicht angefasst (die Schriften liegen im Ordner fonts/ und werden wie Bilder aus dem Cache bedient).
    Bei Änderungen an diesem Skript: VERSION erhöhen. Bei neuen/geänderten Kartenbildern: IMG_CACHE erhöhen. */
-var VERSION = "cordeo-v190";
-var IMG_CACHE = "cordeo-img-v169";
-var CARD_COUNT = 140;                       // Anzahl der Bilddateien "COR DEO-Karten-001.jpg" … "-140.jpg"
+var VERSION = "cordeo-v191";
+var IMG_CACHE = "cordeo-img-v170";
+var CARD_COUNT = 142;                       // Anzahl der Bilddateien "COR DEO-Karten-001.jpg" … "-142.jpg"
 var PRECACHE_PARALLEL = 4;
 var SHELL = ["./", "index.html", "manifest.json", "pwa.js", "share.js", "legal.js", "card-text.js", "fonts/fonts.css", "share-qr.svg", "share-qr.png",
              "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png", "icons/favicon-32.png"];
