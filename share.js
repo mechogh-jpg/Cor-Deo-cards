@@ -33,7 +33,7 @@
       copied: "Link kopiert ✓", copyFail: "Kopieren nicht möglich – bitte den Link unten markieren.",
       close: "Schließen", shareText: "COR DEO – interaktives Kartenset für Gebet und Reflexion",
       howTitle: "So kommt COR DEO auf den Startbildschirm",
-      howAndroid: "<b>Android:</b> Link in Chrome öffnen, dann Menü ⋮ → „Zum Startbildschirm hinzufügen“.",
+      howAndroid: "<b>Android:</b> Direkt installieren oder Link in Chrome öffnen, dann Menü ⋮ → „Zum Startbildschirm hinzufügen“.",
       howIos: "<b>iPhone:</b> Link in Safari öffnen, dann Teilen-Symbol → „Zum Home-Bildschirm“."
     },
     en: {
@@ -45,7 +45,7 @@
       copied: "Link copied ✓", copyFail: "Copying not possible – please select the link below.",
       close: "Close", shareText: "COR DEO – interactive card deck for prayer and reflection",
       howTitle: "How to put COR DEO on your home screen",
-      howAndroid: "<b>Android:</b> open the link in Chrome, then menu ⋮ → “Add to Home screen”.",
+      howAndroid: "<b>Android:</b> install directly, or open the link in Chrome, then menu ⋮ → “Add to Home screen”.",
       howIos: "<b>iPhone:</b> open the link in Safari, then the Share icon → “Add to Home Screen”."
     }
   };

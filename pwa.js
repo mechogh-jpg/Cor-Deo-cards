@@ -34,6 +34,7 @@
       iosWebview: "Du hast den Link in einer anderen App geöffnet (z. B. WhatsApp). Öffne ihn zuerst in Safari: Tippe auf Teilen bzw. ⋯ und wähle „In Safari öffnen“. Danach:",
       android: ["Öffne den Link in Chrome und tippe oben rechts auf das Menü ⋮.", "Wähle „App installieren“ (oder „Zum Startbildschirm hinzufügen“).", "Bestätige mit „Installieren“."],
       androidWebview: "Du hast den Link in einer anderen App geöffnet (z. B. WhatsApp)? Tippe auf ⋮ und wähle „Im Browser öffnen“ bzw. „In Chrome öffnen“. Danach:",
+      androidOther: "Du nutzt gerade nicht Chrome. Kopiere die Adresse aus der Adresszeile, öffne Chrome und füge sie dort ein. In Chrome klappt das Installieren zuverlässig.",
       other: ["Öffne das Browser-Menü.", "Wähle „App installieren“ oder „Zum Startbildschirm hinzufügen“."],
       done: "COR DEO wurde installiert – das Symbol findest du auf deinem Startbildschirm.",
       offLoading: "Karten werden für die Offline-Nutzung geladen … ",
@@ -52,6 +53,7 @@
       iosWebview: "You opened the link inside another app (e.g. WhatsApp). Open it in Safari first: tap Share or ⋯ and choose “Open in Safari”. Then:",
       android: ["Open the link in Chrome and tap the menu ⋮ at the top right.", "Choose “Install app” (or “Add to Home screen”).", "Confirm with “Install”."],
       androidWebview: "Opened the link inside another app (e.g. WhatsApp)? Tap ⋮ and choose “Open in browser” or “Open in Chrome”. Then:",
+      androidOther: "You are not using Chrome right now. Copy the address from the address bar, open Chrome and paste it there. Installing works reliably in Chrome.",
       other: ["Open the browser menu.", "Choose “Install app” or “Add to Home screen”."],
       done: "COR DEO is installed – you will find the icon on your home screen.",
       offLoading: "Loading cards for offline use … ",
@@ -71,6 +73,7 @@
   var isAndroid = /Android/i.test(ua);
   var iosWebview = isIOS && !/Safari\//.test(ua);                       // WhatsApp, Facebook … ohne "Safari/"
   var androidWebview = isAndroid && /; wv\)|FBAN|FBAV|Instagram|Line\//.test(ua);
+  var androidOther = isAndroid && !androidWebview && /Firefox\/|SamsungBrowser|EdgA|OPR\/|OPT\/|DuckDuckGo/.test(ua);   // kein Chrome
 
   /* ---------- 3b. Alle Karten für die Offline-Nutzung vorab laden ----------
      Nur wenn die App wirklich installiert ist (Start vom Startbildschirm) oder gerade installiert wurde,
@@ -188,6 +191,7 @@
     var note = "";
     if (plat === "ios") note = (isIOS && iosWebview) ? S.iosWebview : S.iosHint;
     else if (plat === "android" && isAndroid && androidWebview) note = S.androidWebview;
+    else if (plat === "android" && androidOther) note = S.androidOther;
     elSteps.innerHTML = "";
     list.forEach(function (t) { var li = document.createElement("li"); li.innerHTML = t; elSteps.appendChild(li); });
     elNote.textContent = note;
