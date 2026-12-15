@@ -21,7 +21,7 @@
     country: "Deutschland",
     mailUser: "mechogh",
     mailHost: "protonmail.com",
-    stand: "November 2026"
+    stand: "Dezember 2026"
   };
 
   var footer = document.querySelector("footer.footer");
@@ -59,8 +59,8 @@
         "<h3>Bibeltext</h3>" +
         "<p>Bibelstellen auf den Karten: Schlachter 2000, © 2000 Genfer Bibelgesellschaft.</p>" +
         "<h3>Haftung für Links</h3>" +
-        "<p>Diese Anwendung enthält keine bewusst gesetzten Links auf fremde Inhalte. Sollten Sie dennoch auf einen " +
-        "problematischen Verweis stoßen, bitte ich um einen kurzen Hinweis per E-Mail.</p>"
+        "<p>Diese Anwendung enthält nur einen bewusst gesetzten Link auf fremde Inhalte: den Verweis auf die Evangelische Allianz in Deutschland im Bereich „Glaube“. " +
+        "Auf deren Inhalte habe ich keinen Einfluss. Sollten Sie auf einen problematischen Verweis stoßen, bitte ich um einen kurzen Hinweis per E-Mail.</p>"
     },
     glaube: {
       title: "Glaube",
